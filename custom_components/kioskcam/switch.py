@@ -19,7 +19,7 @@ class KioskScreenSwitch(KioskEntity, SwitchEntity):
     def __init__(self, coordinator):
         super().__init__(coordinator)
         self._attr_name = "Kiosk Mode Screen"
-        self._attr_unique_id = "kioskcam_screen_switch"
+        self._attr_unique_id = self.unique_id_for("kioskcam_screen_switch")
         self._attr_icon = "mdi:tablet-dashboard"
 
     @property

@@ -15,11 +15,11 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class KioskCamera(KioskEntity, Camera):
     _attr_name = "Kiosk Mode"
-    _attr_unique_id = "kioskcam_camera"
     _attr_supported_features = CameraEntityFeature.STREAM
 
     def __init__(self, coordinator):
         KioskEntity.__init__(self, coordinator)
+        self._attr_unique_id = self.unique_id_for("kioskcam_camera")
         Camera.__init__(self)
 
     async def stream_source(self) -> str | None:

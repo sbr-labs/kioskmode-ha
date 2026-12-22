@@ -33,7 +33,7 @@ class KioskBinarySensor(KioskEntity, BinarySensorEntity):
         super().__init__(coordinator)
         self._key = key
         self._attr_name = f"Kiosk Mode {name}"
-        self._attr_unique_id = f"kioskcam_{key}"
+        self._attr_unique_id = self.unique_id_for(f"kioskcam_{key}")
         if device_class:
             self._attr_device_class = device_class
         if icon:

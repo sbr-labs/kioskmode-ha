@@ -31,7 +31,7 @@ class KioskTorch(_Base):
     def __init__(self, coordinator):
         super().__init__(coordinator)
         self._attr_name = "Kiosk Mode Torch"
-        self._attr_unique_id = "kioskcam_torch"
+        self._attr_unique_id = self.unique_id_for("kioskcam_torch")
         self._attr_icon = "mdi:flashlight"
 
     @property
@@ -52,7 +52,7 @@ class KioskScreenLight(_Base):
     def __init__(self, coordinator):
         super().__init__(coordinator)
         self._attr_name = "Kiosk Mode Screen Light"
-        self._attr_unique_id = "kioskcam_screenlight"
+        self._attr_unique_id = self.unique_id_for("kioskcam_screenlight")
         self._attr_icon = "mdi:television-ambient-light"
 
     @property

@@ -30,7 +30,7 @@ class KioskNumber(KioskEntity, NumberEntity):
         super().__init__(coordinator)
         self._key = key
         self._attr_name = f"Kiosk Mode {name}"
-        self._attr_unique_id = f"kioskcam_{key}_num"
+        self._attr_unique_id = self.unique_id_for(f"kioskcam_{key}_num")
         self._attr_icon = icon
 
     @property

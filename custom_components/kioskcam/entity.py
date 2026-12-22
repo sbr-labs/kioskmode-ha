@@ -17,6 +17,10 @@ class KioskEntity(CoordinatorEntity):
             configuration_url=f"http://{coordinator.host}:2323/",
         )
 
+    def unique_id_for(self, legacy_unique_id: str) -> str:
+        """Original unique ID for the legacy entry, per-device ID otherwise."""
+        return f"{self.coordinator.unique_id_prefix}{legacy_unique_id}"
+
     @property
     def _data(self) -> dict:
         return self.coordinator.data or {}
